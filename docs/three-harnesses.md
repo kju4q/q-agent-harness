@@ -204,6 +204,40 @@ No new packages and no change to `package.json`.
 - Codex if you want it to decide alone and check its own work.
 - Claude Code if you want it to tell you where your brief is wrong.
 
+## Can a model build its own harness? What the ARC-AGI-3 study found
+
+All three runs above used a harness I wrote. [Lehmann and Vahdati](https://arxiv.org/abs/2610.30499) asked what happens when the model writes its own.
+
+### What they tested
+
+They ran nine model and effort conditions, three lineages each, so 27 lineages in total. Every model started from the same minimal repository and the same starting prompt (Appendix B), with only the model name and effort filled in. Each one built its own harness, played 5 development games, revised the whole harness twice, and every snapshot was scored on 20 held-out games that never fed back into the revisions.
+
+### What they found
+
+**On average, the two revisions didn't clearly help.** They raised mean held-out RHAE (Relative Human Action Efficiency, the benchmark's score) by 2.80 points. The 95% interval is [-1.44, 7.35], so it includes zero. The paper calls that compatible with no average benefit or a useful gain. The average is not distinguishable from zero.
+
+**That's not the same as no model improving.** Strict signs give 15 lineages that gained and 12 that lost. In one Sol-high lineage, held-out RHAE rose from 29.24 to 53.56 at almost the same cost. Some lineages gained a lot and some lost a lot, and they averaged out.
+
+**The games the model practiced on made it look better than it was.** Development gains were higher than held-out gains by 5.62 points on average. The paper calls this the harness adaptation gap.
+
+**A cheaper harness can quietly get worse.** One Sol-xhigh lineage fell from 43.95 to 21.99 held-out RHAE, while cost per game fell from $31.39 to $7.18.
+
+**Humans still win by a wide margin.** At the same Opus 5 xhigh setting, Tycho, a human-steered harness, reaches 100 RHAE on every public game. The self-built harnesses average 39.95 on twenty of those games.
+
+**What helped was choosing, not changing.** No revision kept its parent. Every one rewrote at least 84 lines. A rule that picked the snapshot with the best development score raised the held-out gain to 4.53 points, with an interval of [0.81, 8.68]. The paper says this was specified post hoc, so it doesn't prove how a rule set up in advance would do. Its conclusion is that making a revision and deciding whether to deploy it are two different jobs, and the models only did the first.
+
+### What it means if you write the harness
+
+I read this as good news for anyone writing their own. The model can write a harness, but it can't yet tell when its rewrite made things worse. The files around the model are still the part you own. And the decision about which version to keep is still yours too.
+
+### The setup I'd copy
+
+- Keep the harness in files you own, and version them in git.
+- Change one thing per revision, so you know what moved the score.
+- Keep a held-out check the agent never sees or tunes against.
+- Measure before and after every change, and include cost.
+- Keep the old version until the new one beats it on the held-out check. The paper's selection rule is the one thing that reliably helped.
+
 ## The starter folder
 
 [`starter/`](../starter/README.md) is the empty version of the harness from this test, ready to copy into any project. `CLAUDE.md` holds the instructions and points at the other four files: `me.md` for who you are, `feedback.md` for what the agent got wrong, `rules.md` for what it can't do, and `verify.md` for how it proves the work. `AGENTS.md` is one line that sends Codex and Hermes to `CLAUDE.md`, so all three tools read the same harness.
