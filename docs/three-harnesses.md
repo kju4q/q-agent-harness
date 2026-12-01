@@ -222,7 +222,7 @@ They ran nine model and effort conditions, three lineages each, so 27 lineages i
 
 **A cheaper harness can quietly get worse.** One Sol-xhigh lineage fell from 43.95 to 21.99 held-out RHAE, while cost per game fell from $31.39 to $7.18.
 
-**Humans still win by a wide margin.** At the same Opus 5 xhigh setting, Tycho, a human-steered harness, reaches 100 RHAE on every public game. The self-built harnesses average 39.95 on twenty of those games.
+**Human-steered harnesses are still far ahead.** At the same Opus 5 xhigh setting, Tycho, a human-steered harness, reaches 100 RHAE on every public game. The self-built harnesses average 39.95 on twenty of those games. The paper notes the comparison doesn't isolate human steering, since the setups differ, but the headroom is real.
 
 **What helped was choosing, not changing.** No revision kept its parent. Every one rewrote at least 84 lines. A rule that picked the snapshot with the best development score raised the held-out gain to 4.53 points, with an interval of [0.81, 8.68]. The paper says this was specified post hoc, so it doesn't prove how a rule set up in advance would do. Its conclusion is that making a revision and deciding whether to deploy it are two different jobs, and the models only did the first.
 
