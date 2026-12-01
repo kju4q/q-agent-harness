@@ -236,7 +236,7 @@ I read this as good news for anyone writing their own. The model can write a har
 - Change one thing per revision, so you know what moved the score.
 - Keep a held-out check the agent never sees or tunes against.
 - Measure before and after every change, and include cost.
-- Keep the old version until the new one beats it on the held-out check. The paper's selection rule is the one thing that reliably helped.
+- Keep the old version until the new one beats it on the held-out check. The paper's selection rule is the one thing that helped.
 
 ## The starter folder
 
