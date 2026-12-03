@@ -16,7 +16,13 @@ LangChain's own proactive agents send a daily brief and judge what matters in wo
 
 **Start here.**
 ```
-Build a small Node script that watches a GitHub repo for new issues and PRs every 15 minutes. Do not send notifications. Write each candidate message to queue.jsonl with a score from 0 to 1 based on: whether the item is assigned to me, whether it blocks a release, and whether I commented on it before. Send one daily digest email at 6pm with the queue sorted by score. Log opens by including a tracking link per item.
+Build a small Node script that watches a GitHub repo for new issues
+and PRs every 15 minutes. Do not send notifications.
+Write each candidate message to queue.jsonl with a score from 0 to 1
+based on: whether the item is assigned to me,
+whether it blocks a release, and whether I commented on it before.
+Send one daily digest email at 6pm with the queue sorted by score.
+Log opens by including a tracking link per item.
 ```
 
 ## 2. Memory
@@ -31,7 +37,15 @@ LangChain's own memory for Agent Builder is a set of files the agent edits, with
 
 **Start here.**
 ```
-Read me.md. It has three sections: facts, preferences, episodes. Each line has a date in brackets at the end. Write a script that scans the last 30 days of Claude Code session transcripts in ~/.claude/projects, counts how many sessions referenced each line by meaning (use the model to judge, not string match), and prints a table: line, references, last referenced. Flag any episode line with zero references in 30 days as a candidate to archive. Do not delete anything.
+Read me.md. It has three sections: facts, preferences, episodes.
+Each line has a date in brackets at the end.
+Write a script that scans the last 30 days
+of Claude Code session transcripts in ~/.claude/projects,
+counts how many sessions referenced each line by meaning (use the model
+to judge, not string match), and prints a table: line, references,
+last referenced.
+Flag any episode line with zero references in 30 days as a candidate
+to archive. Do not delete anything.
 ```
 
 ## 3. Goal tracking
@@ -44,7 +58,13 @@ Read me.md. It has three sections: facts, preferences, episodes. Each line has a
 
 **Start here.**
 ```
-Create a Claude Code PreToolUse hook. It reads GOAL.md from the project root (one sentence). After the 20th tool call in a session, before every call it injects: "Original goal: [sentence]. In one line, how does this action serve it?" and appends the model's answer with a timestamp and the tool name to .goal-log.jsonl. If the answer contains "not sure" or "unrelated", block the call and ask me.
+Create a Claude Code PreToolUse hook.
+It reads GOAL.md from the project root (one sentence).
+After the 20th tool call in a session, before every call it injects:
+"Original goal: [sentence]. In one line, how does this action serve it?"
+and appends the model's answer with a timestamp and the tool name
+to .goal-log.jsonl. If the answer contains "not sure" or "unrelated",
+block the call and ask me.
 ```
 
 ## 4. Alignment
@@ -57,7 +77,13 @@ Create a Claude Code PreToolUse hook. It reads GOAL.md from the project root (on
 
 **Start here.**
 ```
-Write a Claude Code PreToolUse hook that blocks and asks me before: rm or deletion touching more than 10 files, any edit that removes a line containing test(, it(, assert, or expect(, and any git command with force, reset --hard, or rebase. For each block, require a one paragraph justification and save it to .guard-log.md. Add a PostToolUse step at the end of the session that counts test files and assertions before and after and prints the diff.
+Write a Claude Code PreToolUse hook that blocks and asks me before:
+rm or deletion touching more than 10 files,
+any edit that removes a line containing test(, it(, assert, or expect(,
+and any git command with force, reset --hard, or rebase. For each block,
+require a one paragraph justification and save it to .guard-log.md.
+Add a PostToolUse step at the end of the session that counts test files
+and assertions before and after and prints the diff.
 ```
 
 ## 5. Browser
@@ -72,7 +98,14 @@ LangChain already leans one way: their browser agent reads a trimmed accessibili
 
 **Start here.**
 ```
-Set up Playwright with two runners for the same task list in tasks.json (20 tasks, each a URL and a goal). Runner A gives the model only the accessibility tree. Runner B gives it only screenshots. Record for each run: success (I judge from the final state), wall time, input tokens. Output results.md as a table with both runners per task and a last column saying which one I should use for that kind of task and why.
+Set up Playwright with two runners for the same task list
+in tasks.json (20 tasks, each a URL and a goal).
+Runner A gives the model only the accessibility tree.
+Runner B gives it only screenshots. Record for each run:
+success (I judge from the final state), wall time, input tokens.
+Output results.md as a table with both runners per task
+and a last column saying which one I should use for that kind of task
+and why.
 ```
 
 ## Why these five
