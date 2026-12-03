@@ -8,6 +8,8 @@ The edge is in the problems he lists as still open. Here are the five I would bu
 
 **The problem.** An agent that can message you has to decide when it is worth interrupting you. Too quiet and it is useless. Too loud and you mute it in a day.
 
+LangChain's own proactive agents send a daily brief and judge what matters in words, not numbers. They say the share of check-ins you act on is worth watching, and they haven't published that rate.
+
 **What I would build: an interrupt budget.** A scoring layer that sits between the agent and your notifications. Every candidate message gets scored on three things before it is allowed out: did something change that you can act on, what does it cost to wait, and did you ask for this class of update. Below the threshold it goes into a digest. Above it, it pings you. The threshold is not a setting you pick, it moves based on how fast you open or dismiss what it sends.
 
 **First weekend version.** A cron job that watches one source (a repo, an inbox, a dashboard), drafts messages into a queue instead of sending them, and emails you one digest a day. Log which lines you clicked. After a week you have the data to set the first threshold.
@@ -20,6 +22,8 @@ Build a small Node script that watches a GitHub repo for new issues and PRs ever
 ## 2. Memory
 
 **The problem.** Deciding what an agent should remember and when to bring it back is still open. Most memory today is either everything (useless, expensive) or nothing (you repeat yourself every session).
+
+LangChain's own memory for Agent Builder is a set of files the agent edits, with a person approving each edit. They don't describe any decay, episodic memory was the one type missing, and they wrote that the agent was good at adding to files and bad at compacting them. That is the gap.
 
 **What I would build: memory with a source and a decay.** Three kinds of lines in one file. Facts about you that stay true. Preferences you stated out loud. Episodes, dated, that fade unless something references them again. Every line carries where it came from and when. Recall is triggered by the kind of task, not by keyword match, so a scripting task pulls your voice rules and a build task pulls your stack, and neither pulls your coffee order.
 
@@ -59,6 +63,8 @@ Write a Claude Code PreToolUse hook that blocks and asks me before: rm or deleti
 ## 5. Browser
 
 **The problem.** It is not settled whether an agent should look at the screenshot or read the page. Screenshots see what a human sees but cost a lot and miss what is off screen. The page tree is exact and cheap but blind to layout.
+
+LangChain already leans one way: their browser agent reads a trimmed accessibility tree, and on WebVoyager it passed 90 percent of tasks for under two dollars where a Playwright MCP setup passed 78 percent for about 27. They have a screenshot tool but didn't test a screenshot-only run, so that side of the question is still open on real tasks.
 
 **What I would build: a two reader browser agent that learns the split.** Read the accessibility tree first, because for most tasks (find the button, fill the form, read the price) it is exact and ten times cheaper. Fall back to a screenshot only when the tree is empty or the task is visual: a chart, a canvas, checking that something looks right. Log which reader solved each task and what it cost, so after a hundred tasks you have your own answer instead of his open question.
 
