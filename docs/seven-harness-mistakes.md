@@ -4,7 +4,7 @@ In December 2026 the Hugging Face harness-hub team went through the trajectories
 
 Source: [Introducing Oppi: A Pi plugin optimized for the harness leaderboard](https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har), December 17, 2026.
 
-Their findings are about harnesses, the layer that runs the model's commands and hands back results. You probably don't write that layer. But four of the seven are behaviours you can ask for in plain English in your own rules file or CLAUDE.md, and the other three are worth knowing so you recognise them when a run fails for no reason you can see.
+Their findings are about harnesses, the layer that runs the model's commands and hands back results. You probably don't write that layer. But four of the seven are behaviors you can ask for in plain English in your own rules file or CLAUDE.md, and the other three are worth knowing so you recognize them when a run fails for no reason you can see.
 
 ## The four you can fix tonight
 
@@ -50,7 +50,7 @@ Then list them. This is also where to cut: every tool and skill you load that yo
 
 What they found: harness instructions that overrode what the task said, like trusting the system clock over dates in the user's data, or a system prompt pushing the model to search the web when the task didn't need it. In their words, the harness should not inject instructions that override the task.
 
-What it looks like: the model was asked to summarise logs for a date range, took today's date from the system instead of the one in the task, and produced the wrong range.
+What it looks like: the model was asked to summarize logs for a date range, took today's date from the system instead of the one in the task, and produced the wrong range.
 
 The line for CLAUDE.md:
 
@@ -76,7 +76,7 @@ Some harnesses throw away the model's reasoning between turns by default, so the
 
 ## What Oppi changed, for reference
 
-Pi 1.2.0 plus one 400-line extension that replaces the four tools (bash, read, edit, write) and the system prompt: a 300-second default timeout that stops only the foreground command and leaves background processes running; long output cut to a start and an end slice with the full text saved to a file the model can grep; edits that return a diff (the model re-read the file 9 to 12% of the time afterwards, against 15 to 27% when it only got "success"); images labelled by filename; and a 230-token system prompt. Resolve rate across models and reasoning efforts went from 50.4% to 53.6%.
+Pi 1.2.0 plus one 400-line extension that replaces the four tools (bash, read, edit, write) and the system prompt: a 300-second default timeout that stops only the foreground command and leaves background processes running; long output cut to a start and an end slice with the full text saved to a file the model can grep; edits that return a diff (the model re-read the file 9 to 12% of the time afterwards, against 15 to 27% when it only got "success"); images labeled by filename; and a 230-token system prompt. Resolve rate across models and reasoning efforts went from 50.4% to 53.6%.
 
 Two caveats from the authors themselves: Oppi was designed by reading runs of the same tasks it's scored on, so some of the gain may not carry over to your work, and on four of the five models it cost 2 to 36% more per run than plain Pi.
 
