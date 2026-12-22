@@ -10,7 +10,7 @@ Their findings are about harnesses, the layer that runs the model's commands and
 
 ### 1. Don't kill what the agent started
 
-What they found: when a session ended, the harness shut down every process the agent had started, including servers the checker needed a minute later. In their words: "Do not kill background processes spawned by harnesses, unless asked for it." Out of 43 runs that started a service this way, 3 passed.
+What they found: when a session ended, one harness shut down the services the agent had started through its managed service feature, including servers the checker needed a minute later. In their words: "Do not kill background processes spawned by harnesses, unless asked for it." Out of 43 runs that started a service this way, 3 passed.
 
 What it looks like: the agent builds a server, says done, and the verifier gets `Connection refused`. One model wrote that its service "dies when this session's process tree is torn down."
 
@@ -50,7 +50,7 @@ Then list them. This is also where to cut: every tool and skill you load that yo
 
 What they found: harness instructions that overrode what the task said, like trusting the system clock over dates in the user's data, or a system prompt pushing the model to search the web when the task didn't need it. In their words, the harness should not inject instructions that override the task.
 
-What it looks like: the model was asked to summarise logs for a date range, took today's date from the system instead of the data, and produced the wrong range.
+What it looks like: the model was asked to summarise logs for a date range, took today's date from the system instead of the one in the task, and produced the wrong range.
 
 The line for CLAUDE.md:
 
@@ -64,7 +64,7 @@ These need a change in the harness itself, so if you're on Claude Code, Codex or
 
 ### 5. Ending a run after repeated identical failures
 
-A model called Flint kept sending the same command with a wrong parameter name. The tool rejected it with "use timeoutSeconds instead", and the harness had a rule that three identical failures end the run. That happened in 165 runs, and 164 of them failed. Another model hit the same error, changed its call, and finished. If your tool has a hard stop like this, you'll see runs die on the third try of the same mistake; the fix is in the harness, but the rule in point 2 reduces how often the model repeats a failing call.
+A model called Flint kept sending the same command with a wrong parameter name. The tool rejected it with "use timeoutSeconds instead", and the harness had a rule that three identical failures end the run. The rule ended 165 runs, 96 of them on this exact parameter mistake, and 164 of the 165 failed. Another model hit the same error, changed its call, and carried on. If your tool has a hard stop like this, you'll see runs die on the third try of the same mistake; the fix is in the harness, but the rule in point 2 reduces how often the model repeats a failing call.
 
 ### 6. Images without filenames
 
@@ -77,5 +77,7 @@ Some harnesses throw away the model's reasoning between turns by default, so the
 ## What Oppi changed, for reference
 
 Pi 1.2.0 plus one 400-line extension that replaces the four tools (bash, read, edit, write) and the system prompt: a 300-second default timeout that stops only the foreground command and leaves background processes running; long output cut to a start and an end slice with the full text saved to a file the model can grep; edits that return a diff (the model re-read the file 9 to 12% of the time afterwards, against 15 to 27% when it only got "success"); images labelled by filename; and a 230-token system prompt. Resolve rate across models and reasoning efforts went from 50.4% to 53.6%.
+
+Two caveats from the authors themselves: Oppi was designed by reading runs of the same tasks it's scored on, so some of the gain may not carry over to your work, and on four of the five models it cost 2 to 36% more per run than plain Pi.
 
 If you want to see what your own harness carries before you type a word, run `/context` in Claude Code; the breakdown is in [harness-tax.md](harness-tax.md).
