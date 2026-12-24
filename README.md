@@ -238,6 +238,7 @@ same architectural decision twice.
 - [docs/three-habits.md](docs/three-habits.md): three habits for when Claude Code feels expensive and sloppy at the same time: a script instead of forty edits, Haiku for the boring stretch, and clear instead of arguing
 - [docs/five-open-problems.md](docs/five-open-problems.md): five open problems in agents and what I would build for each
 - [Seven harness mistakes](docs/seven-harness-mistakes.md): what Hugging Face found in 150,000 agent runs, and the four lines to add to your own files
+- [Where to start with AI](docs/where-to-start.md): the 3D site that takes AI apart piece by piece, and the two things to do after it
 - [docs/repo-structure.md](docs/repo-structure.md): sample repo layout and why it matters
 - [docs/product.md](docs/product.md), [docs/architecture.md](docs/architecture.md), [docs/operations.md](docs/operations.md): example repo-local context for the `WorkspaceHub` sample app
 - [docs/approval-policy.md](docs/approval-policy.md) and [docs/architecture-boundaries.md](docs/architecture-boundaries.md): public examples of guardrails and structural boundaries
